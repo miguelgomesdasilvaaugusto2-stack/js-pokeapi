@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore os Pokémon com a Pokédex.">
+  <title>Pokédex — Explore o mundo Pokémon</title>
+  <link rel="preconnect" href="https://pokeapi.co">
+  <link rel="preconnect" href="https://raw.githubusercontent.com">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Pokédex, página inicial">
+        <span class="brand-mark"><span></span></span>
+        <span>pokédex<span class="brand-dot">.</span></span>
+      </a>
+      <div class="topbar-note"><span class="status-dot"></span> Dados conectados à PokéAPI</div>
+    </header>
+
+    <main>
+      <section id="listing-view">
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">SEU GUIA DO MUNDO POKÉMON</p>
+            <h1>Encontre seu<br><span>próximo favorito.</span></h1>
+            <p class="hero-description">Explore espécies, descubra habilidades e conheça cada detalhe da sua jornada.</p>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="hero-ball"><span></span></div>
+            <span class="spark spark-one">✦</span><span class="spark spark-two">✧</span>
+          </div>
+        </section>
+
+        <section class="catalog-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ENCICLOPÉDIA</p>
+              <h2>Todos os Pokémon</h2>
+            </div>
+            <p id="result-count" class="result-count">Carregando Pokédex...</p>
+          </div>
+
+          <div class="toolbar">
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="search-input" type="search" placeholder="Busque por nome ou número..." autocomplete="off">
+              <kbd>⌕</kbd>
+            </label>
+            <label class="filter-wrap">
+              <span class="sr-only">Filtrar por tipo</span>
+              <select id="type-filter">
+                <option value="">Todos os tipos</option>
+              </select>
+            </label>
+          </div>
+
+          <div id="pokemon-grid" class="pokemon-grid" aria-live="polite">
+            <div class="loading-state"><span class="loader"></span><p>Preparando sua Pokédex...</p></div>
+          </div>
+
+          <nav id="pagination" class="pagination" aria-label="Paginação"></nav>
+        </section>
+      </section>
+
+      <section id="detail-view" class="detail-view" hidden>
+        <button id="back-button" class="back-button" type="button"><span>←</span> Voltar para a Pokédex</button>
+        <div id="detail-content">
+          <div class="loading-state"><span class="loader"></span><p>Buscando informações...</p></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Feito para quem nunca deixou de explorar.</span>
+      <span>Dados fornecidos por <a href="https://pokeapi.co/" target="_blank" rel="noreferrer">PokéAPI</a>.</span>
+    </footer>
+  </div>
+</body>
+</html>
